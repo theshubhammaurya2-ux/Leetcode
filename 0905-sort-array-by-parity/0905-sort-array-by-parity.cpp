@@ -1,16 +1,18 @@
 class Solution {
 public:
     vector<int> sortArrayByParity(vector<int>& nums) {
-        vector<int> anse;
-        vector<int> anso;
-        for(int i=0;i<nums.size();i++){
-           if(nums[i]%2==0){anse.push_back(nums[i]);}
-           else{anso.push_back(nums[i]);}
-        }
-        int k=0;
-        for(int i=0;i<nums.size();i++){
-            if(i<anse.size()){nums[i]=anse[i];}
-            else{nums[i]=anso[k];k++;}
+        int n=nums.size();
+        vector<int> ans;
+        int i=0;
+        int j=1;
+        while(i<n&&j<n){
+            if(nums[i]%2==0){i++;j++;}
+           else if(nums[j]%2==0 && nums[i]%2!=0){
+                swap(nums[i],nums[j]);
+                i++;
+                j=i+1;   if(j==n){j==0;} 
+            }
+            else{j++;}
         }
         return nums;
     }
