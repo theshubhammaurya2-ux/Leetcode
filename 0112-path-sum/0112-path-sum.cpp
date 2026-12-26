@@ -11,21 +11,8 @@
  */
 class Solution {
 public:
-    //  bool pathsum(TreeNode* root,int sum){
-    //     if(root==NULL){return false;}
-    //     if(root->right==NULL && root->left==NULL){
-    //       if(root->val==sum){
-    //         return true;
-    //       }     
-    //     }
-    //     pathsum(root->left,sum-(root->val));
-    //     pathsum(root->right,sum-(root->val));
-    //  return false;
-    //  }
-    bool hasPathSum(TreeNode* root, int sum) {
-    //    if(pathsum(root,targetSum)==true){return true;}
-    //   else{ return false;}
-    
+
+    bool hasPathSum(TreeNode* root, int sum) {  
         if(root==NULL){return false;}
         if(root->right==NULL && root->left==NULL){
           if(root->val==sum){
